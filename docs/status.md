@@ -44,6 +44,17 @@ Writing your own reply to a notification ([replies.md](replies.md)): **works on 
 | Unicorn harness and tests (`src/emu`) | PC: LVGL structures, tennis, hub, host window, installed apps, Mars, icons, all 11 slots; PC on Windows 11 with the native Python too (2026-11-22, a second user testing their own apps) |
 | The emulator's pictures of rounded cards that have children (serve dot, divider, some rows) are wrong; the watch draws them correctly | known limit: judge the look on the watch |
 
+## Installing from a phone
+
+Seen on a second watch ([issue #3](https://github.com/yksen/fit3-toolkit/issues/3)).
+
+| What | State |
+|---|---|
+| A package with only the second-client patch (`0x2c227f7a`, local change to `build_package.py`): a PC that is not paired cannot connect, the phone still installs | watch (2026-11-22) |
+| Without `0x2c233820`, channel 29 refuses every connection some time after a reset or a flash | watch (2026-11-23 to 25) |
+| Asking the watch to open the file service through `/system/OtaTransferAgent`, then writing a `.f3x` over channel 29 ([protocol.md](protocol.md#opening-the-service-on-request)) | watch (2026-11-26): several installs in a row, no restart |
+| The same for a firmware package (`/user/ota/`) | **open** |
+
 ## Open
 
 - What replacing each other stock app breaks (Alarm, Timer and Stopwatch may keep state outside their window).
