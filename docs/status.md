@@ -30,7 +30,7 @@ Writing your own reply to a notification ([replies.md](replies.md)): **works on 
 | Own app-list name and icon (`--label`, `mkicon.py`) | watch |
 | Replacing another entry (`--slot`) | emulator: all 11 entries build and pass the window test; **only World Clock tried on a watch** |
 | A package without the Bluetooth patches (`--no-bluetooth-patches`) | PC: built and validated; **open on a watch** |
-| The first flash on a watch that never had the patches (factory reset, setup screen) | watch (2026-11-22, a second watch, from Windows 11): on the setup screen the file service answered without pairing; reads worked, the upload needed the watch paired with the PC; upload 18.3 MB in 311 s, read-back identical, `--start-update` installed the package, the hub and its app were there after setting the watch up with the phone. Two runs interrupted mid-upload blocked the next writes until the watch was restarted ([howto.md](howto.md#on-windows)) |
+| The first flash on a watch that never had the patches (factory reset, setup screen) | watch (2026-11-22, a second watch, from Windows 11): upload, read-back and `--start-update` worked, and the hub and its app were there after setting the watch up with the phone. Pairing and interrupted sessions: [howto.md](howto.md#on-windows) |
 | Names in all languages (`--languages all`) | PC: the structure of all 69 language files is checked; **open** on a non-English watch |
 
 ## Tools
@@ -39,9 +39,9 @@ Writing your own reply to a notification ([replies.md](replies.md)): **works on 
 |---|---|
 | Validate and rebuild firmware packages (`src/firmware`) | PC: every CRC, byte-identical rebuild of a known package |
 | Copy fonts and images from a watch (`src/device/f3_pull.py`) | watch; read-only |
-| The tools on Windows 11 with the native Windows Python 3.11, no WSL: `build_firmware.py`, `validate_fwd.py`, `build_f3x.py`, `f3_pull.py`, `f3_flash.py --upload --verify --start-update`, `f3x_install.py`, and the emulator (unicorn, to test our own apps) | watch (2026-11-22, a second watch); what differs from Linux: [howto.md](howto.md#on-windows) |
+| The tools on Windows 11 with the native Windows Python 3.11, no WSL: `build_firmware.py`, `validate_fwd.py`, `build_f3x.py`, `f3_pull.py`, `f3_flash.py --upload --verify --start-update`, `f3x_install.py` | watch (2026-11-22, a second watch); what differs from Linux: [howto.md](howto.md#on-windows) |
 | Decoders for fonts, image packs, language packs (`src/assets`); Ghidra pipeline (`src/re`) | PC (15,478 functions decompiled) |
-| Unicorn harness and tests (`src/emu`) | PC: LVGL structures, tennis, hub, host window, installed apps, Mars, icons, all 11 slots |
+| Unicorn harness and tests (`src/emu`) | PC: LVGL structures, tennis, hub, host window, installed apps, Mars, icons, all 11 slots; PC on Windows 11 with the native Python too (2026-11-22, a second user testing their own apps) |
 | The emulator's pictures of rounded cards that have children (serve dot, divider, some rows) are wrong; the watch draws them correctly | known limit: judge the look on the watch |
 
 ## Open

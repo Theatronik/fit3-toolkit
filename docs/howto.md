@@ -107,7 +107,7 @@ Seen on a second watch (2026-11-22, Windows 11 Home, Intel Wireless Bluetooth, [
   Set the address with `$env:F3_ADDR = "AA:BB:CC:DD:EE:FF"` in PowerShell, or `set F3_ADDR=AA:BB:CC:DD:EE:FF` in cmd.
 - **Pair the watch with Windows before an upload** (Settings > Bluetooth & devices > Add device; on the setup screen the watch shows up as "Galaxy Fit3 (xxxx)"). Without pairing, reads and small
   commands work, but an upload stops at the first block: `300`, then `330` for the `33bin,...` command, then no `310` for the first 39,604-byte block (30 s timeout); sending the block in smaller pieces
-  did not help. Once paired, the same `f3_flash.py` ran unchanged (58 to 70 kB/s). Windows creates no COM port for the file service. Whether Linux needs the pairing on the setup screen is not known.
+  did not help. Once paired, the same `f3_flash.py` ran unchanged (58 to 70 kB/s). Whether Linux needs the pairing on the setup screen is not known.
 - **Restart the watch before a flash, and after any interrupted session.** After a session that died during an upload, the next writes time out after `330` until the watch is restarted; reads keep
   working. Seen three times: two `--start-update` runs that stopped at 76 % and 66 % (the blocks getting slower), and later an `f3x_install.py` install.
 - **Turn the phone's Bluetooth off** (or at least Galaxy Wearable) while the PC talks to a patched watch: otherwise the connection fails with `WinError 10060`.
